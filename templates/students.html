@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Students | EduTrack{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <p class="eyebrow">STUDENT MANAGEMENT</p>
+
+    <h1>Student Records</h1>
+
+    <p class="muted-text">
+        Register, search and manage student information.
+    </p>
+</section>
+
+<div class="row g-4">
+
+    <div class="col-lg-4">
+
+        <section class="content-card">
+
+            <h2 class="card-title">Register Student</h2>
+
+            <form method="POST" action="{{ url_for('students') }}">
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Student Number
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="student_number"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="full_name"
+                        required
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Class
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="student_class"
+                        placeholder="e.g. SS2"
+                        required
+                    >
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        name="email"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Register Student
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <div class="col-lg-8">
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h2 class="card-title">All Students</h2>
+
+                <span class="record-count">
+                    {{ students|length }} records
+                </span>
+            </div>
+
+            <form method="GET" class="search-form mb-4">
+
+                <input
+                    type="search"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search name, number or class"
+                    value="{{ search }}"
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+            </form>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Student Number</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Report</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.student_number }}</td>
+
+                            <td>{{ student.full_name }}</td>
+
+                            <td>{{ student.student_class }}</td>
+
+                            <td>
+                                <a
+                                    href="{{ url_for('report', student_id=student.id) }}"
+                                    class="btn btn-sm btn-outline-primary"
+                                >
+                                    View
+                                </a>
+                            </td>
+
+                            <td>
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('delete_student', student_id=student.id) }}"
+                                    onsubmit="return confirm('Delete this student and their scores?');"
+                                >
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                No matching students found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

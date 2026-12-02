@@ -1,0 +1,343 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Report Card</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background: #f2f5fa;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
+            padding: 30px 15px;
+        }
+
+        .report-sheet {
+            background: #ffffff;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(20, 35, 70, 0.10);
+        }
+
+        .school-heading {
+            text-align: center;
+            border-bottom: 2px solid #dce5f2;
+            padding-bottom: 22px;
+            margin-bottom: 28px;
+        }
+
+        .school-heading h1 {
+            color: #243b80;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .school-heading p {
+            color: #64748b;
+            margin: 4px 0;
+        }
+
+        .report-title {
+            text-align: center;
+            margin: 25px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .detail-item {
+            background: #f7f9fd;
+            border: 1px solid #e5eaf3;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .detail-label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .table thead th {
+            background: #243b80;
+            color: white;
+            padding: 13px;
+        }
+
+        .table td {
+            padding: 12px;
+            vertical-align: middle;
+        }
+
+        .summary-card {
+            background: #f0f4ff;
+            border: 1px solid #dce5ff;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 24px;
+        }
+
+        .summary-value {
+            color: #243b80;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .signatures {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 65px;
+        }
+
+        .signature-line {
+            border-top: 1px solid #64748b;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .print-actions {
+            max-width: 850px;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .report-sheet {
+                max-width: none;
+                padding: 10px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .print-actions {
+                display: none !important;
+            }
+
+            .detail-item,
+            .summary-card,
+            .table thead th {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .report-sheet {
+                padding: 20px;
+            }
+
+            .student-details,
+            .signatures {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .school-heading h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="print-actions">
+        <button
+            type="button"
+            class="btn btn-primary"
+            onclick="window.print()"
+        >
+            Print Report
+        </button>
+
+        <button
+            type="button"
+            class="btn btn-outline-secondary"
+            onclick="window.history.back()"
+        >
+            Go Back
+        </button>
+    </div>
+
+    <main class="report-sheet">
+        <header class="school-heading">
+            <h1>{{ school_name|default('EduTrack School', true) }}</h1>
+
+            {% if school_address %}
+            <p>{{ school_address }}</p>
+            {% endif %}
+
+            {% if school_email %}
+            <p>{{ school_email }}</p>
+            {% endif %}
+
+            {% if school_phone %}
+            <p>{{ school_phone }}</p>
+            {% endif %}
+        </header>
+
+        <h2 class="report-title">Student Academic Report</h2>
+
+        <section class="student-details">
+            <div class="detail-item">
+                <span class="detail-label">Student Name</span>
+                <span class="detail-value">
+                    {{ student['name'] }}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Student ID</span>
+                <span class="detail-value">
+                    {{ student['student_id'] }}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Class</span>
+                <span class="detail-value">
+                    {{ student['class_name'] }}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Academic Session</span>
+                <span class="detail-value">
+                    {{ academic_year|default('Not specified', true) }}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Term</span>
+                <span class="detail-value">
+                    {{ term|default('Not specified', true) }}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <span class="detail-label">Report Date</span>
+                <span class="detail-value">
+                    {{ report_date|default('', true) }}
+                </span>
+            </div>
+        </section>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>CA / 40</th>
+                        <th>Exam / 60</th>
+                        <th>Total / 100</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for score in scores %}
+                    <tr>
+                        <td>{{ score['subject'] }}</td>
+                        <td>{{ score['ca'] }}</td>
+                        <td>{{ score['exam'] }}</td>
+                        <td>
+                            <strong>{{ score['total'] }}</strong>
+                        </td>
+                        <td>{{ score['grade'] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            No scores have been recorded for this student.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <section class="summary-card">
+            <div class="row text-center g-3">
+                <div class="col-6 col-md-4">
+                    <div class="text-muted small">Subjects Offered</div>
+                    <div class="summary-value">
+                        {{ scores|length }}
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4">
+                    <div class="text-muted small">Total Marks</div>
+                    <div class="summary-value">
+                        {{ total_score|default(0, true) }}
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="text-muted small">Average</div>
+                    <div class="summary-value">
+                        {{ average|default(0, true) }}%
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {% if remarks %}
+        <section class="mt-4">
+            <h5>Teacher's Remarks</h5>
+            <p>{{ remarks }}</p>
+        </section>
+        {% endif %}
+
+        <section class="signatures">
+            <div class="signature-line">
+                Class Teacher's Signature
+            </div>
+
+            <div class="signature-line">
+                Principal's Signature
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+```

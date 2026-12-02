@@ -1,0 +1,121 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}User Accounts | EduTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>User Accounts</h1>
+        <p class="text-muted">
+            Create and manage access to the school portal.
+        </p>
+    </div>
+</div>
+
+<div class="content-card">
+    <h3>Create an Account</h3>
+
+    <form method="POST" action="{{ url_for('accounts') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="role">Account Role</label>
+                <select
+                    id="role"
+                    name="role"
+                    class="form-select"
+                    required
+                >
+                    <option value="admin">Administrator</option>
+                    <option value="student">Student</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Create Account
+        </button>
+    </form>
+</div>
+
+<div class="content-card mt-4">
+    <div class="section-heading">
+        <div>
+            <h3>Registered Accounts</h3>
+            <p class="text-muted">Portal users and their access roles.</p>
+        </div>
+
+        <span class="status-badge">
+            {{ accounts|length }} accounts
+        </span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Access</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for account in accounts %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>
+                        <strong>{{ account['username'] }}</strong>
+                    </td>
+                    <td>
+                        <span class="role-badge">
+                            {{ account['role']|title }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="access-indicator">
+                            <span class="status-dot"></span>
+                            Active
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        No accounts have been created yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+```

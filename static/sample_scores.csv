@@ -1,0 +1,23 @@
+```csv
+student_id,subject,ca,exam
+STU001,Mathematics,35,55
+STU001,English Language,32,50
+STU001,Computer Science,38,58
+STU001,Biology,30,47
+STU002,Mathematics,28,45
+STU002,English Language,34,52
+STU002,Computer Science,36,56
+STU002,Biology,31,49
+STU003,Mathematics,37,57
+STU003,English Language,29,48
+STU003,Computer Science,39,59
+STU003,Biology,33,51
+STU004,Mathematics,25,40
+STU004,English Language,30,46
+STU004,Computer Science,32,50
+STU004,Biology,27,43
+STU005,Mathematics,34,53
+STU005,English Language,36,55
+STU005,Computer Science,35,54
+STU005,Biology,32,50
+```

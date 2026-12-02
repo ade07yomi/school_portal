@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Student Report | EduTrack{% endblock %}
+
+{% block content %}
+
+<section class="content-card report-card">
+
+    <div class="report-header">
+        <div>
+            <p class="eyebrow">EDUTRACK ACADEMIC PORTAL</p>
+
+            <h1>Academic Report</h1>
+
+            <p class="muted-text">
+                Student academic performance summary.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="btn btn-primary no-print"
+            onclick="window.print()"
+        >
+            Print Report
+        </button>
+    </div>
+
+    <hr>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+            <p class="muted-text mb-1">Student Name</p>
+
+            <h3>{{ student.full_name }}</h3>
+        </div>
+
+        <div class="col-md-6">
+            <p class="muted-text mb-1">Student Number</p>
+
+            <h3>{{ student.student_number }}</h3>
+        </div>
+
+        <div class="col-md-6">
+            <p class="muted-text mb-1">Class</p>
+
+            <h3>{{ student.student_class }}</h3>
+        </div>
+
+        <div class="col-md-6">
+            <p class="muted-text mb-1">Email</p>
+
+            <h3>{{ student.email or "Not provided" }}</h3>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered align-middle">
+
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>CA / 40</th>
+                    <th>Exam / 60</th>
+                    <th>Total / 100</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for result in results %}
+                <tr>
+                    <td>{{ result.subject }}</td>
+
+                    <td>{{ result.ca }}</td>
+
+                    <td>{{ result.exam }}</td>
+
+                    <td>{{ result.total }}</td>
+
+                    <td>{{ result.grade }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4">
+                        No results are available for this student.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="mt-4 no-print">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

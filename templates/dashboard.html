@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | EduTrack{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+
+    <h1>
+        Welcome back, {{ session.get("username") }}!
+    </h1>
+
+    <p class="muted-text">
+        Here's an overview of your school portal.
+    </p>
+</section>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-6">
+        <div class="stat-card">
+            <p>Total Students</p>
+
+            <h2>{{ student_count }}</h2>
+
+            <span>Registered student records</span>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="stat-card">
+            <p>Academic Entries</p>
+
+            <h2>{{ score_count }}</h2>
+
+            <span>Saved subject score records</span>
+        </div>
+    </div>
+
+</div>
+
+<section class="content-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Recently Registered Students</h2>
+
+            <p class="muted-text">
+                The latest student records in the system.
+            </p>
+        </div>
+
+        {% if session.get("role") == "admin" %}
+        <a href="{{ url_for('students') }}" class="btn btn-primary">
+            Manage Students
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Class</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in recent_students %}
+                <tr>
+                    <td>{{ student.student_number }}</td>
+
+                    <td>{{ student.full_name }}</td>
+
+                    <td>{{ student.student_class }}</td>
+
+                    <td>
+                        <a
+                            href="{{ url_for('report', student_id=student.id) }}"
+                            class="btn btn-sm btn-outline-primary"
+                        >
+                            View Report
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        No student records have been added yet.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

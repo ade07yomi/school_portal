@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Scores | EduTrack{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+
+    <h1>Academic Scores</h1>
+
+    <p class="muted-text">
+        Record continuous assessment and examination results.
+    </p>
+</section>
+
+<section class="content-card mb-4">
+
+    <h2 class="card-title">Enter Student Score</h2>
+
+    <form method="POST" action="{{ url_for('scores') }}">
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Student</label>
+
+                <select
+                    class="form-select"
+                    name="student_id"
+                    required
+                >
+                    <option value="">Select a student</option>
+
+                    {% for student in students %}
+                    <option value="{{ student.id }}">
+                        {{ student.student_number }} —
+                        {{ student.full_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Subject</label>
+
+                <input
+                    type="text"
+                    name="subject"
+                    class="form-control"
+                    placeholder="e.g. Mathematics"
+                    required
+                >
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">
+                    Continuous Assessment (0–40)
+                </label>
+
+                <input
+                    type="number"
+                    name="ca"
+                    class="form-control"
+                    min="0"
+                    max="40"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">
+                    Examination (0–60)
+                </label>
+
+                <input
+                    type="number"
+                    name="exam"
+                    class="form-control"
+                    min="0"
+                    max="60"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-4">
+            Save Score
+        </button>
+
+    </form>
+
+</section>
+
+<section class="content-card">
+
+    <h2 class="card-title">Score Records</h2>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Student Number</th>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>CA</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for score in scores %}
+                <tr>
+                    <td>{{ score.student_number }}</td>
+
+                    <td>{{ score.full_name }}</td>
+
+                    <td>{{ score.subject }}</td>
+
+                    <td>{{ score.ca }}</td>
+
+                    <td>{{ score.exam }}</td>
+
+                    <td class="fw-bold">
+                        {{ score.total }}
+                    </td>
+
+                    <td>
+                        <span class="grade-badge">
+                            {{ calculate_grade(score.total) }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        No academic scores have been entered.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
